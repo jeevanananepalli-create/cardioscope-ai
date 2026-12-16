@@ -7,11 +7,11 @@ export type Theme = "dark" | "light";
 const STORAGE_KEY = "cardioscope-theme";
 
 /**
- * Colour theme. Light is the default; a navy dark theme is offered for dim rooms.
+ * Colour theme. The navy dark theme is the default; a light theme is offered for bright rooms.
  * The choice is remembered in this browser.
  */
 export function useTheme(): { theme: Theme; toggleTheme: () => void } {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
     try {
