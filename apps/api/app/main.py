@@ -17,6 +17,8 @@ from apps.api.app.core.config import API_PREFIX, DISCLAIMER, Settings, get_setti
 from apps.api.app.core.exceptions import register_exception_handlers
 from apps.api.app.core.logging import configure_logging
 from apps.api.app.middleware.request_log import RequestLogMiddleware
+from apps.api.app.services.followup_service import FollowupAgent, TimelineStore
+from apps.api.app.services.memory_service import create_memory
 from apps.api.app.services.model_service import ModelRegistry
 
 
@@ -28,6 +30,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         # A missing model does not stop the API: /health reports it and /predict returns 503.
         app.state.registry = ModelRegistry(settings).load()
+        app.state.followup = FollowupAgent(
+            settings=settings,
+            registry=app.state.registry,
+            memory=create_memory(settings),
+            store=TimelineStore(settings.followup_dir / "patients.json"),
+        )
         yield
 
     app = FastAPI(

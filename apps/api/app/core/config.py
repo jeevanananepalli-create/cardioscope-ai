@@ -41,6 +41,9 @@ def _parse_thresholds(raw: str) -> tuple[float, ...]:
     return values
 
 
+FOLLOWUP_DIR = Path(__file__).resolve().parents[2] / "var" / "followup"
+
+
 @dataclass(frozen=True)
 class Settings:
     models_dir: Path = MODELS_DIR
@@ -48,6 +51,18 @@ class Settings:
     # Upper bounds of the low / moderate / high visualization bands.
     risk_thresholds: tuple[float, ...] = (0.25, 0.50, 0.75)
     log_level: str = "INFO"
+    # --- Follow-up agent -------------------------------------------------------
+    # Where patient visit timelines are stored (a JSON file; created on first use).
+    followup_dir: Path = FOLLOWUP_DIR
+    # Hindsight memory. Without a URL the agent uses a local fallback memory and says so.
+    hindsight_url: str | None = None
+    hindsight_api_key: str | None = None
+    hindsight_bank: str = "cardioscope-clinic"
+    # Any OpenAI-compatible chat completions endpoint; Groq by default.
+    llm_base_url: str = "https://api.groq.com/openai/v1"
+    llm_api_key: str | None = None
+    llm_model: str = "openai/gpt-oss-120b"
+    llm_timeout_s: float = 45.0
 
     def risk_category(self, probability: float) -> str:
         for key, upper in zip(_CATEGORY_KEYS, self.risk_thresholds):
@@ -76,4 +91,11 @@ def get_settings() -> Settings:
         ),
         risk_thresholds=_parse_thresholds(thresholds) if thresholds else defaults.risk_thresholds,
         log_level=os.environ.get("CARDIOSCOPE_LOG_LEVEL", defaults.log_level),
+        followup_dir=Path(os.environ.get("CARDIOSCOPE_FOLLOWUP_DIR", defaults.followup_dir)),
+        hindsight_url=os.environ.get("HINDSIGHT_URL") or None,
+        hindsight_api_key=os.environ.get("HINDSIGHT_API_KEY") or None,
+        hindsight_bank=os.environ.get("HINDSIGHT_BANK", defaults.hindsight_bank),
+        llm_base_url=os.environ.get("CARDIOSCOPE_LLM_BASE_URL", defaults.llm_base_url),
+        llm_api_key=os.environ.get("CARDIOSCOPE_LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or None,
+        llm_model=os.environ.get("CARDIOSCOPE_LLM_MODEL", defaults.llm_model),
     )

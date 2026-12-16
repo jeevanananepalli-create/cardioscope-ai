@@ -1,0 +1,110 @@
+{
+  "note": "Synthetic follow-up histories written for demonstration. The people, visits, decisions and angiography results are invented; they are not real patients and not dataset records. Each visit's predictions are computed by the trained models when the cases are loaded.",
+  "patients": [
+    {
+      "id": "P-1001",
+      "name": "Ravi Menon",
+      "summary": "61-year-old man, type 2 diabetes, hypertension, current smoker, referred for chest discomfort.",
+      "base_features": {
+        "Age": 61, "Weight": 82, "Length": 170, "Sex": "Male", "DM": 1, "HTN": 1, "Current Smoker": 1, "EX-Smoker": 0,
+        "FH": 0, "CRF": 0, "CVA": 0, "Airway disease": 0, "Thyroid Disease": 0, "CHF": 0, "DLP": 1, "BP": 138, "PR": 82,
+        "Edema": 0, "Weak Peripheral Pulse": 0, "Lung rales": 0, "Systolic Murmur": 0, "Diastolic Murmur": 0,
+        "Typical Chest Pain": 0, "Dyspnea": 0, "Function Class": 0, "Atypical": 1, "Nonanginal": 0, "LowTH Ang": 0,
+        "Q Wave": 0, "St Elevation": 0, "St Depression": 0, "Tinversion": 0, "LVH": 0, "Poor R Progression": 0, "BBB": "N",
+        "FBS": 132, "CR": 1.1, "TG": 180, "LDL": 142, "HDL": 36, "BUN": 18, "ESR": 20, "HB": 13.8, "K": 4.3, "Na": 140,
+        "WBC": 7900, "Lymph": 30, "Neut": 62, "PLT": 240, "EF-TTE": 55, "Region RWMA": 0, "VHD": "N"
+      },
+      "events": [
+        {"type": "visit", "date": "2026-03-10", "note": "Referred by his GP for atypical chest discomfort after meals and on stress. Smokes about 20 cigarettes a day. Diabetic on metformin 1 g twice daily."},
+        {"type": "decision", "date": "2026-03-10", "text": "Start atorvastatin 40 mg at night and smoking-cessation counselling. Coronary angiography deferred because the pain is atypical; exercise ECG if symptoms change."},
+        {"type": "visit", "date": "2026-06-12", "changes": {"LDL": 158, "BP": 146, "FBS": 152, "Weight": 84}, "note": "Stopped atorvastatin after three weeks because of muscle aches and did not tell anyone. Still smoking about 10 a day."},
+        {"type": "decision", "date": "2026-06-12", "text": "Switch to rosuvastatin 10 mg, which he agreed to try; refer to the smoking-cessation clinic; repeat lipids in 8 weeks. Patient asked to call if the statin side effects return."},
+        {"type": "visit", "date": "2026-09-18", "changes": {"Typical Chest Pain": 1, "Atypical": 0, "Dyspnea": 1, "Function Class": 2, "St Depression": 1, "Tinversion": 1, "LDL": 131, "EF-TTE": 45, "Region RWMA": 1}, "note": "New exertional chest pain on climbing two flights of stairs for three weeks, relieved by rest. Tolerating rosuvastatin. Anterior ST depression on resting ECG."},
+        {"type": "decision", "date": "2026-09-18", "text": "Refer for coronary angiography: typical angina with new ECG changes and reduced ejection fraction."},
+        {"type": "outcome", "date": "2026-10-02", "findings": {"LAD": true, "LCX": false, "RCA": false}, "note": "80% proximal LAD stenosis treated with a drug-eluting stent. LCX and RCA without significant disease."},
+        {"type": "visit", "date": "2026-12-01", "changes": {"Typical Chest Pain": 0, "Dyspnea": 0, "Function Class": 0, "St Depression": 0, "Tinversion": 0, "LDL": 88, "BP": 132, "Current Smoker": 0, "EX-Smoker": 1, "EF-TTE": 50, "Weight": 81}, "note": "Post-stent review. Symptom-free. Quit smoking in October. On aspirin, ticagrelor and rosuvastatin 10 mg."},
+        {"type": "decision", "date": "2026-12-01", "text": "Continue dual antiplatelet therapy for 12 months after the stent; cardiac rehabilitation; lipids and HbA1c in 3 months."}
+      ]
+    },
+    {
+      "id": "P-1002",
+      "name": "Lakshmi Rao",
+      "summary": "54-year-old woman with hypertension, intermittent sharp chest pain at rest.",
+      "base_features": {
+        "Age": 54, "Weight": 66, "Length": 160, "Sex": "Female", "DM": 0, "HTN": 1, "Current Smoker": 0, "EX-Smoker": 0,
+        "FH": 0, "CRF": 0, "CVA": 0, "Airway disease": 0, "Thyroid Disease": 1, "CHF": 0, "DLP": 0, "BP": 132, "PR": 76,
+        "Edema": 0, "Weak Peripheral Pulse": 0, "Lung rales": 0, "Systolic Murmur": 0, "Diastolic Murmur": 0,
+        "Typical Chest Pain": 0, "Dyspnea": 0, "Function Class": 0, "Atypical": 1, "Nonanginal": 0, "LowTH Ang": 0,
+        "Q Wave": 0, "St Elevation": 0, "St Depression": 0, "Tinversion": 0, "LVH": 0, "Poor R Progression": 0, "BBB": "N",
+        "FBS": 96, "CR": 0.8, "TG": 120, "LDL": 118, "HDL": 48, "BUN": 14, "ESR": 12, "HB": 12.6, "K": 4.1, "Na": 140,
+        "WBC": 6600, "Lymph": 34, "Neut": 58, "PLT": 260, "EF-TTE": 60, "Region RWMA": 0, "VHD": "N"
+      },
+      "events": [
+        {"type": "visit", "date": "2026-04-08", "note": "Sharp left-sided chest pain at rest lasting seconds, worse during work deadlines. On levothyroxine for hypothyroidism."},
+        {"type": "decision", "date": "2026-04-08", "text": "Exercise ECG ordered. Statin not started for now; reassess after the stress test."},
+        {"type": "visit", "date": "2026-07-15", "changes": {"BP": 128, "LDL": 112}, "note": "Exercise ECG negative at 10 METs. She links the pain to work stress; walking 30 minutes most days."},
+        {"type": "decision", "date": "2026-07-15", "text": "Continue lifestyle measures; review in six months. Her insurer requested CT coronary angiography, which she will have in August."},
+        {"type": "outcome", "date": "2026-08-20", "findings": {"LAD": false, "LCX": false, "RCA": false}, "note": "CT coronary angiography: no significant coronary stenosis, calcium score 0."}
+      ]
+    },
+    {
+      "id": "P-1003",
+      "name": "Arjun Desai",
+      "summary": "58-year-old man, hypertension and dyslipidaemia, ex-smoker, breathless on exertion.",
+      "base_features": {
+        "Age": 58, "Weight": 78, "Length": 172, "Sex": "Male", "DM": 0, "HTN": 1, "Current Smoker": 0, "EX-Smoker": 1,
+        "FH": 0, "CRF": 0, "CVA": 0, "Airway disease": 0, "Thyroid Disease": 0, "CHF": 0, "DLP": 1, "BP": 140, "PR": 76,
+        "Edema": 0, "Weak Peripheral Pulse": 0, "Lung rales": 0, "Systolic Murmur": 0, "Diastolic Murmur": 0,
+        "Typical Chest Pain": 0, "Dyspnea": 0, "Function Class": 0, "Atypical": 0, "Nonanginal": 1, "LowTH Ang": 0,
+        "Q Wave": 0, "St Elevation": 0, "St Depression": 0, "Tinversion": 0, "LVH": 0, "Poor R Progression": 0, "BBB": "N",
+        "FBS": 104, "CR": 1.0, "TG": 160, "LDL": 120, "HDL": 40, "BUN": 17, "ESR": 15, "HB": 14.1, "K": 4.3, "Na": 141,
+        "WBC": 7300, "Lymph": 32, "Neut": 60, "PLT": 220, "EF-TTE": 55, "Region RWMA": 0, "VHD": "N"
+      },
+      "events": [
+        {"type": "visit", "date": "2026-02-02", "note": "Breathless on brisk walking since a Covid infection in 2025. Quit smoking in 2019. On amlodipine 5 mg."},
+        {"type": "decision", "date": "2026-02-02", "text": "Echocardiogram and stress echo ordered; continue amlodipine 5 mg; start atorvastatin 20 mg."},
+        {"type": "visit", "date": "2026-05-19", "changes": {"Dyspnea": 1, "Function Class": 1, "Tinversion": 1, "BP": 148, "LDL": 134, "TG": 210, "Region RWMA": 1, "EF-TTE": 50}, "note": "Inferior T-wave inversion on ECG. Stress echo suggests inferior wall hypokinesia. Admits taking atorvastatin only on alternate days."},
+        {"type": "decision", "date": "2026-05-19", "text": "Refer for coronary angiography because of the inferior wall motion abnormality. Reinforce daily statin use."},
+        {"type": "outcome", "date": "2026-06-03", "findings": {"LAD": false, "LCX": false, "RCA": true}, "note": "70% mid-RCA stenosis; LAD and LCX without significant disease. Medical therapy chosen over stenting."},
+        {"type": "visit", "date": "2026-11-10", "changes": {"Dyspnea": 0, "Function Class": 0, "BP": 134, "LDL": 96, "TG": 150}, "note": "Feels better on regular atorvastatin 40 mg and metoprolol. Walking 5 km without breathlessness."}
+      ]
+    },
+    {
+      "id": "P-1004",
+      "name": "Suresh Iyer",
+      "summary": "66-year-old man, diabetes, hypertension, smoker, burning chest pain after meals.",
+      "base_features": {
+        "Age": 66, "Weight": 80, "Length": 168, "Sex": "Male", "DM": 1, "HTN": 1, "Current Smoker": 1, "EX-Smoker": 0,
+        "FH": 0, "CRF": 0, "CVA": 0, "Airway disease": 0, "Thyroid Disease": 0, "CHF": 0, "DLP": 1, "BP": 150, "PR": 84,
+        "Edema": 0, "Weak Peripheral Pulse": 0, "Lung rales": 0, "Systolic Murmur": 0, "Diastolic Murmur": 0,
+        "Typical Chest Pain": 1, "Dyspnea": 1, "Function Class": 2, "Atypical": 0, "Nonanginal": 0, "LowTH Ang": 0,
+        "Q Wave": 0, "St Elevation": 0, "St Depression": 1, "Tinversion": 1, "LVH": 0, "Poor R Progression": 0, "BBB": "N",
+        "FBS": 165, "CR": 1.2, "TG": 190, "LDL": 135, "HDL": 34, "BUN": 20, "ESR": 32, "HB": 13.2, "K": 4.4, "Na": 140,
+        "WBC": 8200, "Lymph": 28, "Neut": 64, "PLT": 230, "EF-TTE": 40, "Region RWMA": 2, "VHD": "Mild"
+      },
+      "events": [
+        {"type": "visit", "date": "2026-01-20", "note": "Burning central chest pain, often after heavy meals and on lying down, sometimes on exertion. ST depression and T inversion on ECG; old inferior hypokinesia on echo."},
+        {"type": "decision", "date": "2026-01-20", "text": "High pre-test probability on the model and ECG: refer for coronary angiography. Start pantoprazole for possible reflux in the meantime."},
+        {"type": "outcome", "date": "2026-02-10", "findings": {"LAD": false, "LCX": false, "RCA": false}, "note": "Coronary angiography: no significant stenosis. Pain later attributed to oesophageal spasm and reflux, which improved on pantoprazole."},
+        {"type": "visit", "date": "2026-08-25", "changes": {"Typical Chest Pain": 0, "Atypical": 1, "Function Class": 1, "LDL": 110, "FBS": 140}, "note": "Pain much improved on pantoprazole. Still smoking; declined the cessation clinic."}
+      ]
+    },
+    {
+      "id": "P-1005",
+      "name": "Farah Siddiqui",
+      "summary": "52-year-old woman, diabetic for eight years, new exertional chest pain.",
+      "base_features": {
+        "Age": 52, "Weight": 74, "Length": 158, "Sex": "Female", "DM": 1, "HTN": 1, "Current Smoker": 0, "EX-Smoker": 0,
+        "FH": 1, "CRF": 0, "CVA": 0, "Airway disease": 0, "Thyroid Disease": 0, "CHF": 0, "DLP": 1, "BP": 144, "PR": 80,
+        "Edema": 0, "Weak Peripheral Pulse": 0, "Lung rales": 0, "Systolic Murmur": 0, "Diastolic Murmur": 0,
+        "Typical Chest Pain": 1, "Dyspnea": 1, "Function Class": 1, "Atypical": 0, "Nonanginal": 0, "LowTH Ang": 0,
+        "Q Wave": 0, "St Elevation": 0, "St Depression": 1, "Tinversion": 0, "LVH": 0, "Poor R Progression": 0, "BBB": "N",
+        "FBS": 170, "CR": 0.9, "TG": 200, "LDL": 150, "HDL": 38, "BUN": 15, "ESR": 22, "HB": 12.1, "K": 4.2, "Na": 139,
+        "WBC": 7600, "Lymph": 31, "Neut": 61, "PLT": 270, "EF-TTE": 55, "Region RWMA": 0, "VHD": "N"
+      },
+      "events": [
+        {"type": "visit", "date": "2026-12-15", "note": "First visit. Exertional chest tightness for two months, relieved by rest. Mother had a heart attack at 58."}
+      ]
+    }
+  ]
+}

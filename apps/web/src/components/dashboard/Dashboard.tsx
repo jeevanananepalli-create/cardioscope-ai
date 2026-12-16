@@ -15,6 +15,7 @@ import { RiskOverview } from "@/components/dashboard/RiskOverview";
 import { SafetyDisclaimer } from "@/components/dashboard/SafetyDisclaimer";
 import { QuickView } from "@/components/dashboard/QuickView";
 import { VesselRiskCards } from "@/components/dashboard/VesselRiskCards";
+import { FollowupView } from "@/components/followup/FollowupView";
 import { ExplanationPanel } from "@/components/explainability/ExplanationPanel";
 import { VesselExplanation } from "@/components/explainability/VesselExplanation";
 import { About } from "@/components/layout/About";
@@ -168,6 +169,14 @@ export function Dashboard({ api, initialView = "analyze" }: DashboardProps) {
       <SafetyDisclaimer />
       {view === "home" ? <Hero onStart={() => setView("analyze")} /> : null}
       {view === "about" ? <About /> : null}
+      {view === "followup" ? (
+        <ErrorBoundary label="The follow-up agent">
+          <FollowupView
+            categories={categories}
+            typicalFeatures={schema ? validatePatient(schema, typicalFormValues(schema)).features ?? null : null}
+          />
+        </ErrorBoundary>
+      ) : null}
       {view === "model" ? (
         <main className="page">
           <Panel title="Model performance" subtitle="Cross-validated and holdout results for the four models">

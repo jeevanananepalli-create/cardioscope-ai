@@ -9,6 +9,9 @@ ml/data/interim/*
 ml/data/processed/*
 !ml/data/**/.gitkeep
 
+# Follow-up agent runtime data (timelines, local fallback memory)
+apps/api/var/
+
 # Generated model artifacts
 ml/models/**
 !ml/models/**/.gitkeep

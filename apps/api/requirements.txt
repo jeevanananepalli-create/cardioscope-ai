@@ -3,6 +3,9 @@
 fastapi>=0.115
 uvicorn[standard]>=0.30
 pydantic>=2.7
+# follow-up agent: Hindsight memory client; httpx also calls the LLM
+hindsight-client>=1.3
+httpx>=0.27
 # tests
 httpx>=0.27
 pytest>=8.0

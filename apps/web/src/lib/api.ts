@@ -49,7 +49,7 @@ const MALFORMED_MESSAGE =
   "The prediction service returned a response this application does not understand. " +
   "The API and the dashboard may be different versions.";
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
@@ -141,13 +141,14 @@ async function toApiError(response: Response): Promise<ApiError> {
   return new ApiError(KIND_BY_CODE[code] ?? "server", message, details, response.status);
 }
 
-async function request<T>(
+export async function request<T>(
   path: string,
   guard: (value: unknown) => value is T,
   init?: RequestInit,
+  timeoutMs: number = API_TIMEOUT_MS,
 ): Promise<T> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let response: Response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
@@ -171,7 +172,7 @@ async function request<T>(
   return body;
 }
 
-function post(body: unknown): RequestInit {
+export function post(body: unknown): RequestInit {
   return { method: "POST", body: JSON.stringify(body) };
 }
 
