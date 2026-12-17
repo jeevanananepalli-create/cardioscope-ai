@@ -18,10 +18,12 @@ WORKDIR /app
 
 COPY pyproject.toml ./
 COPY apps/api/requirements.txt apps/api/requirements.txt
+# Pin the versions the models were trained with: a pickled scikit-learn model may not load in another version.
+COPY requirements-lock.txt ./
 COPY ml/__init__.py ml/__init__.py
 COPY ml/src ml/src
 COPY ml/configs ml/configs
-RUN pip install . -r apps/api/requirements.txt
+RUN pip install . -r apps/api/requirements.txt -c requirements-lock.txt
 
 COPY apps/__init__.py apps/__init__.py
 COPY apps/api apps/api

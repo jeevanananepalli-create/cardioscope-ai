@@ -6,7 +6,10 @@ RUN npm ci
 COPY . .
 # The API address is compiled into the client bundle; it must be reachable from the browser.
 ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
+# Optional: forward /api/v1/* to this API address (see next.config.mjs).
+ARG API_PROXY_TARGET=
 ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL \
+    API_PROXY_TARGET=$API_PROXY_TARGET \
     NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
