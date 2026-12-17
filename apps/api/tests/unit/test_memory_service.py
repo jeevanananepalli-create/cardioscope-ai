@@ -103,3 +103,32 @@ def test_llm_failure_falls_back(monkeypatch):
 def test_llm_not_configured():
     result = llm_service.complete(Settings(llm_api_key=None), "s", "u")
     assert result.used is False and result.text is None
+
+
+def test_each_thread_gets_its_own_hindsight_client(monkeypatch):
+    # The real client's HTTP session is bound to one event loop, and FastAPI serves
+    # requests from several threads, so a shared client fails on a second thread.
+    import threading
+
+    import hindsight_client
+
+    made = []
+
+    class RecordingHindsight:
+        def __init__(self, **kwargs):
+            made.append(kwargs)
+
+    monkeypatch.setattr(hindsight_client, "Hindsight", RecordingHindsight)
+    memory = HindsightMemory(Settings(hindsight_url="https://hs.example", hindsight_api_key="k"))
+
+    first = memory.client
+    assert memory.client is first  # reused on the same thread
+
+    seen = []
+    worker = threading.Thread(target=lambda: seen.append(memory.client))
+    worker.start()
+    worker.join()
+
+    assert seen[0] is not first
+    assert len(made) == 2
+    assert made[0] == {"base_url": "https://hs.example", "api_key": "k", "timeout": 120.0}

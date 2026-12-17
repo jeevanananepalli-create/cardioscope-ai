@@ -90,13 +90,30 @@ class HindsightMemory:
     def __init__(self, settings: Settings, client: Any | None = None):
         self.bank = settings.hindsight_bank
         self.url = settings.hindsight_url
+        self._api_key = settings.hindsight_api_key
+        self._shared_client = client  # injected in tests
+        self._local = threading.local()
+        self._bank_ready = False
+        self._lock = threading.Lock()
+
+    @property
+    def client(self) -> Any:
+        """A Hindsight client for the calling thread.
+
+        The client's synchronous methods run on the calling thread's event loop, and its
+        HTTP session stays bound to the loop it was first used on. FastAPI serves requests
+        from a pool of threads, so sharing one client fails with "Timeout context manager
+        should be used inside a task"; each thread gets its own instead.
+        """
+        if self._shared_client is not None:
+            return self._shared_client
+        client = getattr(self._local, "client", None)
         if client is None:
             from hindsight_client import Hindsight  # imported lazily: optional dependency
 
-            client = Hindsight(base_url=settings.hindsight_url, api_key=settings.hindsight_api_key, timeout=120.0)
-        self.client = client
-        self._bank_ready = False
-        self._lock = threading.Lock()
+            client = Hindsight(base_url=self.url, api_key=self._api_key, timeout=120.0)
+            self._local.client = client
+        return client
 
     def _call(self, action: str, fn, *args, **kwargs):
         try:
